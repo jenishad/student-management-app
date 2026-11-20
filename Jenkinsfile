@@ -11,7 +11,7 @@ pipeline {
         DOCKER_TAG = "${BUILD_NUMBER}"
 
         // Jenkins Credentials IDs
-        DOCKER_CREDENTIALS = 'docker-token'
+        DOCKER_CREDENTIALS = 'docker-credentials'
         SSH_CREDENTIALS = 'ec2-ssh-key'
 
         EC2_USER = 'ubuntu'
