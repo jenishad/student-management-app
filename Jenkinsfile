@@ -15,7 +15,7 @@ pipeline {
         SSH_CREDENTIALS = 'ec2-ssh-key'
 
         EC2_USER = 'ubuntu'
-        EC2_HOST = '13.203.207.93'
+        EC2_HOST = '172.31.2.161'
 
         CONTAINER_NAME = 'student-container'
         APP_PORT = '8085'
@@ -36,6 +36,13 @@ pipeline {
                 sh 'mvn clean install -DskipTests'
             }
         }
+
+        stage('Test') {
+            steps {
+                echo 'Running Spring Boot tests...'
+                sh 'mvn test'
+            }
+         }
 
         stage('Build Application') {
             steps {
