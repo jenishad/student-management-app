@@ -31,23 +31,9 @@ pipeline {
         }
 
         stage('Install Dependencies') {
-            steps {
-                echo 'Installing Maven dependencies...'
-                sh 'mvn clean install -DskipTests'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Running Spring Boot tests...'
-                sh 'mvn test'
-            }
-         }
-
-        stage('Build Application') {
-            steps {
-                echo 'Building Spring Boot application...'
-                sh 'mvn package -DskipTests'
+             steps {
+                 echo 'Building and installing Maven application...'
+                 sh 'mvn clean install'
             }
         }
 
