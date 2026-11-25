@@ -41,11 +41,7 @@ mvn -version
 git --version
 docker --version
 
-Install Maven Dependencies- mvn clean install -DskipTests
-
-Run Unit Tests- mvn test
-
-Build Spring Boot Application- mvn clean package -DskipTests
+Install Maven Dependencies, Run Unit Tests, Build Spring Boot Application- mvn clean install
 
 Build Docker Image- docker build -t student-app .
 
