@@ -18,7 +18,7 @@ pipeline {
         EC2_HOST = '172.31.2.161'
 
         CONTAINER_NAME = 'student-container'
-        APP_PORT = '8085'
+        APP_PORT = '8084'
     }
 
     stages {
@@ -95,6 +95,20 @@ pipeline {
                             docker image prune -f
                         '
                     """
+                }
+            }
+        }
+        stage('Verify Deployment') {
+            steps {
+                echo 'Checking deployed container...'
+
+                sshagent(credentials: ["${SSH_CREDENTIALS}"]) {
+                    sh '''
+                        ssh -o BatchMode=yes \
+                            -o StrictHostKeyChecking=accept-new \
+                            ${EC2_USER}@${EC2_HOST} \
+                            "docker ps --filter name=${CONTAINER_NAME}"
+                    '''
                 }
             }
         }
