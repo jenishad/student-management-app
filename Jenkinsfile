@@ -18,7 +18,7 @@ pipeline {
         EC2_HOST = '172.31.2.161'
 
         CONTAINER_NAME = 'student-container'
-        APP_PORT = '8085'
+        APP_PORT = '8084'
     }
 
     stages {
@@ -89,7 +89,7 @@ pipeline {
                             docker run -d \
                                 --name ${CONTAINER_NAME} \
                                 --restart unless-stopped \
-                                -p ${APP_PORT}:${APP_PORT} \
+                                -p ${APP_PORT}:8085 \
                                 ${DOCKER_IMAGE}:${DOCKER_TAG}
 
                             docker image prune -f
