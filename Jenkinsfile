@@ -18,7 +18,7 @@ pipeline {
         EC2_HOST = '172.31.2.161'
 
         CONTAINER_NAME = 'student-container'
-        APP_PORT = '8084'
+        APP_PORT = '8085'
     }
 
     stages {
